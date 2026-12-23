@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-00371",
+  "article_key": "ce-01-material-grade-pressure-gauge-uncertainty-4-cases",
+  "title_en": "0.67 to 2.56 %FS: One YN-100 Glycerin-Filled Gauge, Four Material-Grade Cases, a 3.8x Spread",
+  "source_report": "https://www.supercalculator.top/insights/ce-01-material-grade-pressure-gauge-uncertainty-4-cases",
+  "chart_type": "bar",
+  "unit": "%FS",
+  "labels": [
+    "低牌号/轻质工况",
+    "常用牌号基准",
+    "高牌号/重载工况",
+    "极端介质工况"
+  ],
+  "values": [
+    0.67082,
+    1.135782,
+    1.688194,
+    2.557342
+  ],
+  "highlight_index": 3
+}

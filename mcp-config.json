@@ -1,0 +1,405 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-00371",
+    "key": "ce-01-material-grade-pressure-gauge-uncertainty-4-cases",
+    "kind": "trend",
+    "domain": "CE",
+    "sub_category": "CE-01",
+    "report_url": "https://www.supercalculator.top/insights/ce-01-material-grade-pressure-gauge-uncertainty-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_ce_5660_e3_process_instrument_04_075_ce_5660",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CE-5660",
+      "slug": "e3-process_instrument-04-075--ce-5660",
+      "site_url": "https://www.supercalculator.top/calc/e3-process_instrument-04-075--ce-5660",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "range_max": {
+            "type": "number",
+            "description": "range_max (MPa)",
+            "default": 1.6
+          },
+          "range_max_unit": {
+            "type": "string",
+            "enum": [
+              "MPa",
+              "kPa",
+              "bar",
+              "psi",
+              "kgf/cm2"
+            ],
+            "default": "MPa"
+          },
+          "operating_pressure": {
+            "type": "number",
+            "description": "operating_pressure (MPa)",
+            "default": 0.8
+          },
+          "operating_pressure_unit": {
+            "type": "string",
+            "enum": [
+              "MPa",
+              "kPa",
+              "bar",
+              "psi",
+              "kgf/cm2"
+            ],
+            "default": "MPa"
+          },
+          "ambient_temp": {
+            "type": "number",
+            "description": "ambient_temp (°C)",
+            "default": 25
+          },
+          "ambient_temp_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "ref_temp": {
+            "type": "number",
+            "description": "ref_temp (°C)",
+            "default": 20
+          },
+          "ref_temp_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "accuracy_class": {
+            "type": "string",
+            "description": "accuracy_class (%FS)",
+            "enum": [
+              "0.4",
+              "1.0",
+              "1.6",
+              "2.5",
+              "4.0"
+            ],
+            "default": "1.6"
+          },
+          "accuracy_class_unit": {
+            "type": "string",
+            "enum": [
+              "%FS"
+            ],
+            "default": "%FS"
+          },
+          "drift_rate": {
+            "type": "number",
+            "description": "drift_rate (%/年)",
+            "default": 0.5
+          },
+          "drift_rate_unit": {
+            "type": "string",
+            "enum": [
+              "%/年",
+              "%/a"
+            ],
+            "default": "%/年"
+          },
+          "service_years": {
+            "type": "number",
+            "description": "service_years (年)",
+            "default": 1
+          },
+          "service_years_unit": {
+            "type": "string",
+            "enum": [
+              "年",
+              "a"
+            ],
+            "default": "年"
+          },
+          "temp_coeff": {
+            "type": "number",
+            "description": "temp_coeff (%/10K)",
+            "default": 0.4
+          },
+          "temp_coeff_unit": {
+            "type": "string",
+            "enum": [
+              "%/10K",
+              "%/10℃"
+            ],
+            "default": "%/10K"
+          },
+          "fill_fluid": {
+            "type": "string",
+            "description": "fill_fluid (-)",
+            "enum": [
+              "glycerin",
+              "silicone",
+              "fluorocarbon"
+            ],
+            "default": "glycerin"
+          }
+        },
+        "required": [
+          "range_max",
+          "operating_pressure",
+          "ambient_temp",
+          "ref_temp",
+          "accuracy_class",
+          "drift_rate",
+          "service_years",
+          "temp_coeff",
+          "fill_fluid"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "total_uncertainty_pct": {
+            "type": "number",
+            "description": "total_uncertainty_pct (%FS)"
+          },
+          "total_uncertainty_mpa": {
+            "type": "number",
+            "description": "total_uncertainty_mpa (MPa)"
+          },
+          "drift_contribution_pct": {
+            "type": "number",
+            "description": "drift_contribution_pct (%FS)"
+          },
+          "temp_contribution_pct": {
+            "type": "number",
+            "description": "temp_contribution_pct (%FS)"
+          },
+          "base_contribution_pct": {
+            "type": "number",
+            "description": "base_contribution_pct (%FS)"
+          },
+          "error_ratio": {
+            "type": "number",
+            "description": "error_ratio (1)"
+          },
+          "pressure_ratio_pct": {
+            "type": "number",
+            "description": "pressure_ratio_pct (%)"
+          },
+          "safety_margin_pct": {
+            "type": "number",
+            "description": "safety_margin_pct (%)"
+          },
+          "temperature_deviation_c": {
+            "type": "number",
+            "description": "temperature_deviation_c (K)"
+          },
+          "drift_accumulated_pct": {
+            "type": "number",
+            "description": "drift_accumulated_pct (%FS)"
+          }
+        }
+      },
+      "source": "src/e3-process_instrument-04-075--ce-5660.js"
+    },
+    {
+      "name": "calc_ce_1013_ce_01_013_ce_1013",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CE-1013",
+      "slug": "ce-01-013--ce-1013",
+      "site_url": "https://www.supercalculator.top/calc/ce-01-013--ce-1013",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "flow_rate": {
+            "type": "number",
+            "description": "flow_rate (m3/h)",
+            "default": 450
+          },
+          "flow_rate_unit": {
+            "type": "string",
+            "enum": [
+              "m3/h",
+              "m3/min",
+              "m3/s",
+              "L/s",
+              "L/min",
+              "GPM"
+            ],
+            "default": "m3/h"
+          },
+          "pipe_id": {
+            "type": "number",
+            "description": "pipe_id (mm)",
+            "default": 300
+          },
+          "pipe_id_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "default": "mm"
+          },
+          "roughness": {
+            "type": "number",
+            "description": "roughness (mm)",
+            "default": 0.15
+          },
+          "roughness_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "um",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "density": {
+            "type": "number",
+            "description": "density (kg/m3)",
+            "default": 995.7
+          },
+          "density_unit": {
+            "type": "string",
+            "enum": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "default": "kg/m3"
+          },
+          "viscosity": {
+            "type": "number",
+            "description": "viscosity (mPa.s)",
+            "default": 0.8
+          },
+          "viscosity_unit": {
+            "type": "string",
+            "enum": [
+              "mPa.s",
+              "Pa.s",
+              "cP",
+              "P"
+            ],
+            "default": "mPa.s"
+          },
+          "pipe_length": {
+            "type": "number",
+            "description": "pipe_length (m)",
+            "default": 120
+          },
+          "pipe_length_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "km",
+              "ft",
+              "in"
+            ],
+            "default": "m"
+          },
+          "fitting_k": {
+            "type": "number",
+            "description": "fitting_k (empty)",
+            "default": 5
+          },
+          "fitting_k_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          }
+        },
+        "required": [
+          "flow_rate",
+          "pipe_id",
+          "roughness",
+          "density",
+          "viscosity",
+          "pipe_length",
+          "fitting_k"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "velocity": {
+            "type": "number",
+            "description": "velocity (m/s)"
+          },
+          "reynolds": {
+            "type": "number",
+            "description": "reynolds (empty)"
+          },
+          "friction_factor": {
+            "type": "number",
+            "description": "friction_factor (empty)"
+          },
+          "relative_roughness": {
+            "type": "number",
+            "description": "relative_roughness (empty)"
+          },
+          "head_loss_major": {
+            "type": "number",
+            "description": "head_loss_major (m)"
+          },
+          "head_loss_minor": {
+            "type": "number",
+            "description": "head_loss_minor (m)"
+          },
+          "head_loss_total": {
+            "type": "number",
+            "description": "head_loss_total (m)"
+          },
+          "pressure_drop": {
+            "type": "number",
+            "description": "pressure_drop (kPa)"
+          },
+          "hydraulic_power": {
+            "type": "number",
+            "description": "hydraulic_power (kW)"
+          }
+        }
+      },
+      "source": "src/ce-01-013--ce-1013.js"
+    }
+  ]
+}

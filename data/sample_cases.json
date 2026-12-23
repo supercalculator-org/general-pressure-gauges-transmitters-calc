@@ -1,0 +1,812 @@
+{
+  "article_id": "TRD-00371",
+  "article_key": "ce-01-material-grade-pressure-gauge-uncertainty-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "CE",
+  "sub_category": "CE-01",
+  "report_url": "https://www.supercalculator.top/insights/ce-01-material-grade-pressure-gauge-uncertainty-4-cases",
+  "calculators": [
+    {
+      "id": "CE-5660",
+      "slug": "e3-process_instrument-04-075--ce-5660",
+      "url": "https://www.supercalculator.top/calc/e3-process_instrument-04-075--ce-5660",
+      "standard_ref": "EXT3-GBT1226",
+      "title_en": "GB/T 1226 General Pressure Gauges & Transmitters — YN-100 Shock-Resistant Filled Gauge: Long-Term Drift ±%/yr and Temperature Effect",
+      "title_zh": "GB/T 1226 一般压力表与压力变送器 · YN-100 耐震充油压力表长期漂移与温度影响计算器",
+      "source_file": "src/e3-process_instrument-04-075--ce-5660.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "range_max",
+            "type": "number",
+            "default_value": 1.6,
+            "min": 0.001,
+            "max": 100000,
+            "step": 0.1,
+            "default_unit": "MPa",
+            "allowed_units": [
+              "MPa",
+              "kPa",
+              "bar",
+              "psi",
+              "kgf/cm2"
+            ],
+            "unit_factors_to_si": {
+              "MPa": 1,
+              "kPa": 0.001,
+              "bar": 0.1,
+              "psi": 0.006894757293168361,
+              "kgf/cm2": 0.0980665
+            }
+          },
+          {
+            "key": "operating_pressure",
+            "type": "number",
+            "default_value": 0.8,
+            "min": 0,
+            "max": 100000,
+            "step": 0.01,
+            "default_unit": "MPa",
+            "allowed_units": [
+              "MPa",
+              "kPa",
+              "bar",
+              "psi",
+              "kgf/cm2"
+            ],
+            "unit_factors_to_si": {
+              "MPa": 1,
+              "kPa": 0.001,
+              "bar": 0.1,
+              "psi": 0.006894757293168361,
+              "kgf/cm2": 0.0980665
+            }
+          },
+          {
+            "key": "ambient_temp",
+            "type": "number",
+            "default_value": 25,
+            "min": -60,
+            "max": 200,
+            "step": 0.5,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "K": 1,
+              "°F": 0.5555555555555556
+            }
+          },
+          {
+            "key": "ref_temp",
+            "type": "number",
+            "default_value": 20,
+            "min": -60,
+            "max": 200,
+            "step": 0.5,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "K": 1,
+              "°F": 0.5555555555555556
+            }
+          },
+          {
+            "key": "accuracy_class",
+            "type": "select",
+            "default_value": "1.6",
+            "min": 0.4,
+            "max": 4,
+            "step": 0.1,
+            "default_unit": "%FS",
+            "allowed_units": [
+              "%FS"
+            ],
+            "unit_factors_to_si": {
+              "%FS": 1
+            },
+            "options": [
+              {
+                "value": "0.4",
+                "label_zh": "0.4 级（精密）",
+                "label_en": "Class 0.4 (Precision)"
+              },
+              {
+                "value": "1.0",
+                "label_zh": "1.0 级（精密）",
+                "label_en": "Class 1.0 (Precision)"
+              },
+              {
+                "value": "1.6",
+                "label_zh": "1.6 级（通用）",
+                "label_en": "Class 1.6 (General)"
+              },
+              {
+                "value": "2.5",
+                "label_zh": "2.5 级（一般）",
+                "label_en": "Class 2.5 (Standard)"
+              },
+              {
+                "value": "4.0",
+                "label_zh": "4.0 级（粗测）",
+                "label_en": "Class 4.0 (Rough)"
+              }
+            ]
+          },
+          {
+            "key": "drift_rate",
+            "type": "number",
+            "default_value": 0.5,
+            "min": 0,
+            "max": 10,
+            "step": 0.05,
+            "default_unit": "%/年",
+            "allowed_units": [
+              "%/年",
+              "%/a"
+            ],
+            "unit_factors_to_si": {
+              "%/年": 1,
+              "%/a": 1
+            }
+          },
+          {
+            "key": "service_years",
+            "type": "number",
+            "default_value": 1,
+            "min": 0,
+            "max": 30,
+            "step": 0.5,
+            "default_unit": "年",
+            "allowed_units": [
+              "年",
+              "a"
+            ],
+            "unit_factors_to_si": {
+              "年": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "temp_coeff",
+            "type": "number",
+            "default_value": 0.4,
+            "min": 0,
+            "max": 5,
+            "step": 0.05,
+            "default_unit": "%/10K",
+            "allowed_units": [
+              "%/10K",
+              "%/10℃"
+            ],
+            "unit_factors_to_si": {
+              "%/10K": 1,
+              "%/10℃": 1
+            }
+          },
+          {
+            "key": "fill_fluid",
+            "type": "select",
+            "default_value": "glycerin",
+            "min": 0,
+            "max": 0,
+            "step": 0,
+            "default_unit": "",
+            "allowed_units": [],
+            "unit_factors_to_si": {},
+            "options": [
+              {
+                "value": "glycerin",
+                "label_zh": "甘油充液（标准）",
+                "label_en": "Glycerin Fill (Standard)"
+              },
+              {
+                "value": "silicone",
+                "label_zh": "硅油充液（宽温）",
+                "label_en": "Silicone Fill (Wide Temp)"
+              },
+              {
+                "value": "fluorocarbon",
+                "label_zh": "氟油充液（耐蚀）",
+                "label_en": "Fluorocarbon Fill (Corrosion)"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "total_uncertainty_pct",
+            "unit": "%FS",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "total_uncertainty_mpa",
+            "unit": "MPa",
+            "precision": 5,
+            "is_primary": false
+          },
+          {
+            "key": "drift_contribution_pct",
+            "unit": "%FS",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "temp_contribution_pct",
+            "unit": "%FS",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "base_contribution_pct",
+            "unit": "%FS",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "error_ratio",
+            "unit": "1",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "pressure_ratio_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "safety_margin_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "temperature_deviation_c",
+            "unit": "K",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "drift_accumulated_pct",
+            "unit": "%FS",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "range_max": 1.6,
+            "operating_pressure": 0.8,
+            "ambient_temp": 25,
+            "ref_temp": 20,
+            "accuracy_class": "1.6",
+            "drift_rate": 0.5,
+            "service_years": 1,
+            "temp_coeff": 0.4,
+            "fill_fluid": "glycerin"
+          },
+          "units": {
+            "range_max": "MPa",
+            "operating_pressure": "MPa",
+            "ambient_temp": "°C",
+            "ref_temp": "°C",
+            "accuracy_class": "%FS",
+            "drift_rate": "%/年",
+            "service_years": "年",
+            "temp_coeff": "%/10K"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "range_max": 2.5,
+            "operating_pressure": 1.6,
+            "ambient_temp": 40,
+            "ref_temp": 20,
+            "accuracy_class": "1.6",
+            "drift_rate": 0.5,
+            "service_years": 3,
+            "temp_coeff": 0.4,
+            "fill_fluid": "glycerin"
+          },
+          "units": {
+            "range_max": "MPa",
+            "operating_pressure": "MPa",
+            "ambient_temp": "°C",
+            "ref_temp": "°C",
+            "accuracy_class": "%FS",
+            "drift_rate": "%/年",
+            "service_years": "年",
+            "temp_coeff": "%/10K"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "range_max": 4,
+            "operating_pressure": 3.2,
+            "ambient_temp": 55,
+            "ref_temp": 20,
+            "accuracy_class": "2.5",
+            "drift_rate": 0.8,
+            "service_years": 5,
+            "temp_coeff": 0.6,
+            "fill_fluid": "glycerin"
+          },
+          "units": {
+            "range_max": "MPa",
+            "operating_pressure": "MPa",
+            "ambient_temp": "°C",
+            "ref_temp": "°C",
+            "accuracy_class": "%FS",
+            "drift_rate": "%/年",
+            "service_years": "年",
+            "temp_coeff": "%/10K"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "range_max": 100,
+            "operating_pressure": 50,
+            "ambient_temp": 77,
+            "ref_temp": 68,
+            "accuracy_class": "1.6",
+            "drift_rate": 0.3,
+            "service_years": 1,
+            "temp_coeff": 0.2,
+            "fill_fluid": "silicone"
+          },
+          "units": {
+            "range_max": "psi",
+            "operating_pressure": "psi",
+            "ambient_temp": "°F",
+            "ref_temp": "°F",
+            "accuracy_class": "%FS",
+            "drift_rate": "%/年",
+            "service_years": "年",
+            "temp_coeff": "%/10K"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "range_max": 0.6,
+            "operating_pressure": 0.3,
+            "ambient_temp": 22,
+            "ref_temp": 20,
+            "accuracy_class": "1.0",
+            "drift_rate": 0.1,
+            "service_years": 1,
+            "temp_coeff": 0.1,
+            "fill_fluid": "fluorocarbon"
+          },
+          "units": {
+            "range_max": "MPa",
+            "operating_pressure": "MPa",
+            "ambient_temp": "°C",
+            "ref_temp": "°C",
+            "accuracy_class": "%FS",
+            "drift_rate": "%/年",
+            "service_years": "年",
+            "temp_coeff": "%/10K"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "CE-1013",
+      "slug": "ce-01-013--ce-1013",
+      "url": "https://www.supercalculator.top/calc/ce-01-013--ce-1013",
+      "standard_ref": "AUTH-CE-HGT20570",
+      "title_en": "Circulating Cooling Water DN300 Network · Friction Factor λ — Online Calculator",
+      "title_zh": "循环冷却水 DN300 管网 · 摩阻系数 λ 在线计算器",
+      "source_file": "src/ce-01-013--ce-1013.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "flow_rate",
+            "type": "number",
+            "default_value": 450,
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "default_unit": "m3/h",
+            "allowed_units": [
+              "m3/h",
+              "m3/min",
+              "m3/s",
+              "L/s",
+              "L/min",
+              "GPM"
+            ],
+            "unit_factors_to_si": {
+              "m3/h": 0.0002777777777777778,
+              "m3/min": 0.016666666666666666,
+              "m3/s": 1,
+              "L/s": 0.001,
+              "L/min": 0.000016666666666666667,
+              "GPM": 0.0000630901964
+            },
+            "options": []
+          },
+          {
+            "key": "pipe_id",
+            "type": "number",
+            "default_value": 300,
+            "min": 1,
+            "max": 5000,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "mm": 0.001,
+              "cm": 0.01,
+              "m": 1,
+              "in": 0.0254,
+              "ft": 0.3048
+            },
+            "options": []
+          },
+          {
+            "key": "roughness",
+            "type": "number",
+            "default_value": 0.15,
+            "min": 0,
+            "max": 50,
+            "step": 0.001,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "um",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 0.001,
+              "um": 0.000001,
+              "m": 1,
+              "in": 0.0254
+            },
+            "options": []
+          },
+          {
+            "key": "density",
+            "type": "number",
+            "default_value": 995.7,
+            "min": 500,
+            "max": 2000,
+            "step": 0.1,
+            "default_unit": "kg/m3",
+            "allowed_units": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "unit_factors_to_si": {
+              "kg/m3": 1,
+              "g/cm3": 1000,
+              "lb/ft3": 16.018463
+            },
+            "options": []
+          },
+          {
+            "key": "viscosity",
+            "type": "number",
+            "default_value": 0.8,
+            "min": 0.01,
+            "max": 100,
+            "step": 0.01,
+            "default_unit": "mPa.s",
+            "allowed_units": [
+              "mPa.s",
+              "Pa.s",
+              "cP",
+              "P"
+            ],
+            "unit_factors_to_si": {
+              "mPa.s": 0.001,
+              "Pa.s": 1,
+              "cP": 0.001,
+              "P": 0.1
+            },
+            "options": []
+          },
+          {
+            "key": "pipe_length",
+            "type": "number",
+            "default_value": 120,
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "km",
+              "ft",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "km": 1000,
+              "ft": 0.3048,
+              "in": 0.0254
+            },
+            "options": []
+          },
+          {
+            "key": "fitting_k",
+            "type": "number",
+            "default_value": 5,
+            "min": 0,
+            "max": 1000,
+            "step": 0.1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            },
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "velocity",
+            "unit": "m/s",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "reynolds",
+            "unit": "empty",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "friction_factor",
+            "unit": "empty",
+            "precision": 5,
+            "is_primary": true
+          },
+          {
+            "key": "relative_roughness",
+            "unit": "empty",
+            "precision": 6,
+            "is_primary": false
+          },
+          {
+            "key": "head_loss_major",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "head_loss_minor",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "head_loss_total",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "pressure_drop",
+            "unit": "kPa",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "hydraulic_power",
+            "unit": "kW",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "flow_rate": 450,
+            "pipe_id": 300,
+            "roughness": 0.15,
+            "density": 995.7,
+            "viscosity": 0.8,
+            "pipe_length": 120,
+            "fitting_k": 5
+          },
+          "units": {
+            "flow_rate": "m3/h",
+            "pipe_id": "mm",
+            "roughness": "mm",
+            "density": "kg/m3",
+            "viscosity": "mPa.s",
+            "pipe_length": "m",
+            "fitting_k": "empty"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "flow_rate": 650,
+            "pipe_id": 300,
+            "roughness": 0.15,
+            "density": 995.7,
+            "viscosity": 0.8,
+            "pipe_length": 120,
+            "fitting_k": 5
+          },
+          "units": {
+            "flow_rate": "m3/h",
+            "pipe_id": "mm",
+            "roughness": "mm",
+            "density": "kg/m3",
+            "viscosity": "mPa.s",
+            "pipe_length": "m",
+            "fitting_k": "empty"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "flow_rate": 900,
+            "pipe_id": 300,
+            "roughness": 0.15,
+            "density": 995.7,
+            "viscosity": 0.8,
+            "pipe_length": 120,
+            "fitting_k": 5
+          },
+          "units": {
+            "flow_rate": "m3/h",
+            "pipe_id": "mm",
+            "roughness": "mm",
+            "density": "kg/m3",
+            "viscosity": "mPa.s",
+            "pipe_length": "m",
+            "fitting_k": "empty"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "flow_rate": 1200,
+            "pipe_id": 12,
+            "roughness": 0.006,
+            "density": 995.7,
+            "viscosity": 0.8,
+            "pipe_length": 400,
+            "fitting_k": 8
+          },
+          "units": {
+            "flow_rate": "GPM",
+            "pipe_id": "in",
+            "roughness": "in",
+            "density": "kg/m3",
+            "viscosity": "mPa.s",
+            "pipe_length": "ft",
+            "fitting_k": "empty"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "flow_rate": 470,
+            "pipe_id": 300,
+            "roughness": 0.05,
+            "density": 998.2,
+            "viscosity": 1.002,
+            "pipe_length": 120,
+            "fitting_k": 4
+          },
+          "units": {
+            "flow_rate": "m3/h",
+            "pipe_id": "mm",
+            "roughness": "mm",
+            "density": "kg/m3",
+            "viscosity": "mPa.s",
+            "pipe_length": "m",
+            "fitting_k": "empty"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

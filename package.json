@@ -1,0 +1,21 @@
+{
+  "name": "0-67-to-2-56-fs-one-yn-100-glycerin-filled-gauge-four-material-grade-cases-a-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0.67 to 2.56 %FS: One YN-100 Glycerin-Filled Gauge, Four Material-Grade Cases, a 3.8x Spread — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Chemical & Piping Engineering",
+    "CE-01",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}
